@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!--
+    WinFsp build of lxfs (same sources as ..\lxfs).
+    Prerequisites: WinFsp (https://winfsp.dev/), JDK with jvm.lib (JAVA_HOME).
+    VS2017 toolset: v141.
+    Optional MSBuild overrides:
+      /p:WinFspInstallDir="C:\Program Files\WinFsp"
+  -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}</ProjectGuid>
+    <RootNamespace>winfsp_lxfs</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <WinFspInstallDir Condition="'$(WinFspInstallDir)'=='' and Exists('C:\Program Files\WinFsp\inc\fuse\fuse.h')">C:\Program Files\WinFsp</WinFspInstallDir>
+    <WinFspInstallDir Condition="'$(WinFspInstallDir)'==''">C:\Program Files (x86)\WinFsp</WinFspInstallDir>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>lxfs</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <LinkIncremental>false</LinkIncremental>
+    <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>lxfs</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>LXFS_WINFSP;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(WinFspInstallDir)\inc\fuse;$(WinFspInstallDir)\inc;$(JAVA_HOME)\include\win32\bridge;$(JAVA_HOME)\include\win32;$(JAVA_HOME)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(WinFspInstallDir)\lib;$(JAVA_HOME)\bin\server;$(JAVA_HOME)\bin;$(JAVA_HOME)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winfsp-x64.lib;jvm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>LXFS_WINFSP;_CRT_SECURE_NO_WARNINGS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(WinFspInstallDir)\inc\fuse;$(WinFspInstallDir)\inc;$(JAVA_HOME)\include\win32\bridge;$(JAVA_HOME)\include\win32;$(JAVA_HOME)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(WinFspInstallDir)\lib;$(JAVA_HOME)\bin\server;$(JAVA_HOME)\bin;$(JAVA_HOME)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>winfsp-x64.lib;jvm.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\\exception.c" />
+    <ClCompile Include="src\\fuse_connect.c" />
+    <ClCompile Include="src\\fuse_dfs.c" />
+    <ClCompile Include="src\\fuse_impls_access.c" />
+    <ClCompile Include="src\\fuse_impls_chmod.c" />
+    <ClCompile Include="src\\fuse_impls_chown.c" />
+    <ClCompile Include="src\\fuse_impls_create.c" />
+    <ClCompile Include="src\\fuse_impls_flush.c" />
+    <ClCompile Include="src\\fuse_impls_getattr.c" />
+    <ClCompile Include="src\\fuse_impls_mkdir.c" />
+    <ClCompile Include="src\\fuse_impls_mknod.c" />
+    <ClCompile Include="src\\fuse_impls_open.c" />
+    <ClCompile Include="src\\fuse_impls_read.c" />
+    <ClCompile Include="src\\fuse_impls_readdir.c" />
+    <ClCompile Include="src\\fuse_impls_release.c" />
+    <ClCompile Include="src\\fuse_impls_rename.c" />
+    <ClCompile Include="src\\fuse_impls_rmdir.c" />
+    <ClCompile Include="src\\fuse_impls_statfs.c" />
+    <ClCompile Include="src\\fuse_impls_symlink.c" />
+    <ClCompile Include="src\\fuse_impls_truncate.c" />
+    <ClCompile Include="src\\fuse_impls_unlink.c" />
+    <ClCompile Include="src\\fuse_impls_utimens.c" />
+    <ClCompile Include="src\\fuse_impls_write.c" />
+    <ClCompile Include="src\\fuse_init.c" />
+    <ClCompile Include="src\\fuse_options.c" />
+    <ClCompile Include="src\\fuse_stat_struct.c" />
+    <ClCompile Include="src\\fuse_trash.c" />
+    <ClCompile Include="src\\fuse_users.c" />
+    <ClCompile Include="src\\hdfs.c" />
+    <ClCompile Include="src\\htable.c" />
+    <ClCompile Include="src\\jni_helper.c" />
+    <ClCompile Include="src\\lxfs.c" />
+    <ClCompile Include="src\\mutexes.c" />
+    <ClCompile Include="src\\posix_util.c" />
+    <ClCompile Include="src\\thread.c" />
+    <ClCompile Include="src\\thread_local_storage.c" />
+    <ClCompile Include="src\\lxfs_win_compat.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\\dirent.h" />
+    <ClInclude Include="src\\exception.h" />
+    <ClInclude Include="src\\fuse_connect.h" />
+    <ClInclude Include="src\\fuse_context_handle.h" />
+    <ClInclude Include="src\\fuse_dfs.h" />
+    <ClInclude Include="src\\fuse_file_handle.h" />
+    <ClInclude Include="src\\fuse_impls.h" />
+    <ClInclude Include="src\\fuse_init.h" />
+    <ClInclude Include="src\\fuse_options.h" />
+    <ClInclude Include="src\\fuse_stat_struct.h" />
+    <ClInclude Include="src\\fuse_trash.h" />
+    <ClInclude Include="src\\hdfs.h" />
+    <ClInclude Include="src\\htable.h" />
+    <ClInclude Include="src\\inttypes.h" />
+    <ClInclude Include="src\\jni_helper.h" />
+    <ClInclude Include="src\\mutexes.h" />
+    <ClInclude Include="src\\platform.h" />
+    <ClInclude Include="src\\posix_util.h" />
+    <ClInclude Include="src\\thread.h" />
+    <ClInclude Include="src\\thread_local_storage.h" />
+    <ClInclude Include="src\\tree.h" />
+    <ClInclude Include="src\\unistd.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>
+
+
